@@ -15,6 +15,9 @@ on:
 
 permissions: {}
 
+env:
+  MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
+
 concurrency:
   group: lint-${{ github.ref }}
   cancel-in-progress: true
@@ -23,8 +26,8 @@ jobs:
   lint-yaml:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      pull-requests: read
+      contents: read # Checkout and inspect repository sources.
+      pull-requests: read # Read pull request metadata for lint reporting.
     timeout-minutes: 1
     steps:
       - uses: actions/checkout@v4.3.1
@@ -40,7 +43,7 @@ jobs:
   lint-toml:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: read # Checkout and inspect repository sources.
     timeout-minutes: 1
     steps:
       - uses: actions/checkout@v4.3.1

@@ -19,7 +19,7 @@ concurrency:
 jobs:
   release:
     permissions:
-      contents: write
+      contents: write # Create the release and upload extension binaries.
     uses: ryo246912/workflow/.github/workflows/release-go-extension.yml@6be7d63a60328fe27a03ff9722ac2fd75886b960 # v1.0.0
     with:
       draft-release: ${{ github.event.inputs.draft_release == 'true' }}

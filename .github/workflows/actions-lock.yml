@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: read # Checkout and inspect repository sources.
 concurrency:
   group: actions-lock-caller-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true

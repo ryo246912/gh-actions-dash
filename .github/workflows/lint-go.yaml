@@ -24,6 +24,6 @@ concurrency:
 jobs:
   lint:
     permissions:
-      contents: read
-      pull-requests: read
+      contents: read # Checkout and inspect repository sources.
+      pull-requests: read # Read pull request metadata for lint reporting.
     uses: ryo246912/workflow/.github/workflows/lint-go.yml@6be7d63a60328fe27a03ff9722ac2fd75886b960 # v1.0.0

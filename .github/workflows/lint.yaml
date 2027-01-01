@@ -14,3 +14,32 @@ jobs:
       contents: read
       pull-requests: read
     uses: ryo246912/workflow/.github/workflows/lint.yml@4b86cd692329882c86b61465670a7042aabbc230 # v1.1.0
+
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      relevant: ${{ steps.paths.outputs.any_modified }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: tj-actions/changed-files@v47.0.6
+        id: paths
+        with:
+          files: |
+            **/*.go
+            go.mod
+            go.sum
+
+  lint-go:
+    needs: changes
+    if: needs.changes.outputs.relevant == 'true'
+    permissions:
+      contents: read # Checkout and inspect repository sources.
+      pull-requests: read # Read pull request metadata for lint reporting.
+    uses: ryo246912/workflow/.github/workflows/lint-go.yml@4b86cd692329882c86b61465670a7042aabbc230 # v1.1.0

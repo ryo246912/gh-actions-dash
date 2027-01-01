@@ -5,6 +5,18 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions-lock.yml': []
     '.github/workflows/auto-author-assign.yaml': []
-    '.github/workflows/lint-go.yaml': []
-    '.github/workflows/lint.yaml': []
+    '.github/workflows/lint.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'tj-actions/changed-files@v47.0.6'
     '.github/workflows/release.yaml': []
+dependencies:
+    'actions/checkout@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
+        owner_id: 44036562
+        repo_id: 197814629
+    'tj-actions/changed-files@v47.0.6':
+        ref: 'v47.0.6'
+        commit: 'sha1-9426d40962ed5378910ee2e21d5f8c6fcbf2dd96'
+        owner_id: 67116787
+        repo_id: 344672439

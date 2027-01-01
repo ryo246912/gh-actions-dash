@@ -6,7 +6,7 @@ on:
     branches: [main]
 permissions: {}
 concurrency:
-  group: lint-${{ github.ref }}
+  group: lint-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 jobs:
   lint:
@@ -31,6 +31,7 @@ jobs:
       - uses: tj-actions/changed-files@v47.0.6
         id: paths
         with:
+          output_renamed_files_as_deleted_and_added: true
           files: |
             **/*.go
             go.mod

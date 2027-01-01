@@ -1,56 +1,16 @@
 name: lint
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "**.yaml"
-      - "**.toml"
+    branches: [main]
   pull_request:
-    branches:
-      - main
-    paths:
-      - "**.yaml"
-      - "**.toml"
-
+    branches: [main]
 permissions: {}
-
-env:
-  MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
-
 concurrency:
   group: lint-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
-  lint-yaml:
-    runs-on: ubuntu-latest
+  lint:
     permissions:
-      contents: read # Checkout and inspect repository sources.
-    timeout-minutes: 1
-    steps:
-      - uses: actions/checkout@v4.3.1
-        with:
-          persist-credentials: false
-      - uses: jdx/mise-action@v2.2.3
-        with:
-          version: 2024.12.24
-          install_args: "npm:prettier"
-      - name: prettier
-        run: prettier --check '**/*.{yaml,yml}'
-
-  lint-toml:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read # Checkout and inspect repository sources.
-    timeout-minutes: 1
-    steps:
-      - uses: actions/checkout@v4.3.1
-        with:
-          persist-credentials: false
-      - uses: jdx/mise-action@v2.2.3
-        with:
-          version: 2024.12.24
-          install_args: "npm:@taplo/cli"
-      - name: taplo
-        run: taplo format --check
+      contents: read
+      pull-requests: read
+    uses: ryo246912/workflow/.github/workflows/lint.yml@4b86cd692329882c86b61465670a7042aabbc230 # v1.1.0

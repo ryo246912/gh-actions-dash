@@ -16,4 +16,4 @@ jobs:
     permissions:
       issues: write # Assign issues to their authors.
       pull-requests: write # Assign pull requests to their authors.
-    uses: ryo246912/workflow/.github/workflows/auto-author-assign.yml@6be7d63a60328fe27a03ff9722ac2fd75886b960 # v1.0.0
+    uses: ryo246912/workflow/.github/workflows/auto-author-assign.yml@4b86cd692329882c86b61465670a7042aabbc230 # v1.1.0

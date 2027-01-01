@@ -79,6 +79,7 @@ description = "Run all linters"
 [tasks.fix-action]
 description = "Run fix actions files"
 run = [
+    "pinact run --include '/.github/workflows/'",
     "gh-actions-lock --no-interactive",
     "disable-checkout-persist-credentials",
 ]
@@ -163,6 +164,7 @@ run         = "taplo format"
 [tools]
 actionlint                      = "1.7.7"
 "aqua:suzuki-shunsuke/ghalint"  = "1.6.0"
+"aqua:suzuki-shunsuke/pinact"   = "5.0.2"
 "github:github/gh-actions-lock" = { version = "0.5.1", bin = "gh-actions-lock", format = "raw" }
 golangci-lint                   = "2.1.6"
 "npm:@taplo/cli"                = "0.7.0"

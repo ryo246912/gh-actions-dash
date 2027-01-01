@@ -27,7 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read # Checkout and inspect repository sources.
-      pull-requests: read # Read pull request metadata for lint reporting.
     timeout-minutes: 1
     steps:
       - uses: actions/checkout@v4.3.1

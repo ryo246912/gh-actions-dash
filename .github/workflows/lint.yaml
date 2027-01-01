@@ -27,10 +27,10 @@ jobs:
       pull-requests: read
     timeout-minutes: 1
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@v4.3.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@13abe502c30c1559a5c37dff303831bab82c9402 # v2.2.3
+      - uses: jdx/mise-action@v2.2.3
         with:
           version: 2024.12.24
           install_args: "npm:prettier"
@@ -43,10 +43,10 @@ jobs:
       contents: read
     timeout-minutes: 1
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@v4.3.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@13abe502c30c1559a5c37dff303831bab82c9402 # v2.2.3
+      - uses: jdx/mise-action@v2.2.3
         with:
           version: 2024.12.24
           install_args: "npm:@taplo/cli"

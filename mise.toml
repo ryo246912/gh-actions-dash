@@ -78,7 +78,10 @@ description = "Run all linters"
 # fix
 [tasks.fix-action]
 description = "Run fix actions files"
-run         = ["pinact run", "disable-checkout-persist-credentials"]
+run = [
+    "gh-actions-lock --no-interactive",
+    "disable-checkout-persist-credentials",
+]
 
 [tasks.fix-other]
 depends = [
@@ -158,9 +161,10 @@ hide        = true
 run         = "taplo format"
 
 [tools]
-actionlint                     = "1.7.7"
-"aqua:suzuki-shunsuke/ghalint" = "1.5.1"
-golangci-lint                  = "2.1.6"
-"npm:@taplo/cli"               = "0.7.0"
-"npm:prettier"                 = "3.6.0"
-"pipx:zizmor"                  = "1.9.0"
+actionlint                      = "1.7.7"
+"aqua:suzuki-shunsuke/ghalint"  = "1.6.0"
+"github:github/gh-actions-lock" = { version = "0.5.1", bin = "gh-actions-lock", format = "raw" }
+golangci-lint                   = "2.1.6"
+"npm:@taplo/cli"                = "0.7.0"
+"npm:prettier"                  = "3.6.0"
+"pipx:zizmor"                   = "1.33.1"

@@ -13,28 +13,7 @@ permissions: {}
 
 jobs:
   assign:
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
     permissions:
-      contents: read
-      repository-projects: read
       issues: write
       pull-requests: write
-    steps:
-      - name: pull request auto assignee
-        if: ${{ toJSON(github.event.pull_request.assignees) == '[]' && ! endsWith(github.actor, '[bot]') }}
-        run: gh pr edit "$NUMBER" --add-assignee "$ASSIGNEE"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.pull_request.number }}
-          ASSIGNEE: ${{ github.event.pull_request.user.login }}
-
-      - name: issue auto assignee
-        if: ${{ toJSON(github.event.issue.assignees) == '[]' }}
-        run: gh issue edit "$NUMBER" --add-assignee "$ASSIGNEE"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.issue.number }}
-          ASSIGNEE: ${{ github.event.issue.user.login }}
+    uses: ryo246912/workflow/.github/workflows/auto-author-assign.yml@6be7d63a60328fe27a03ff9722ac2fd75886b960 # v1.0.0
